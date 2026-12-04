@@ -11,6 +11,12 @@ class Attribute:
         self.willpower = willpower
         self.attribute_points = attribute_points
 
+    def get_attribute(self, attribute_name):
+        if hasattr(self, attribute_name):
+            return getattr(self, attribute_name)
+        else:
+            raise ValueError(f"Attribute '{attribute_name}' does not exist.")
+
     def modifier(self, attribute):
         return attribute - 5
 

@@ -1,0 +1,4 @@
+ATTRIBUTES = [
+    "might",
+    "cha"
+]
