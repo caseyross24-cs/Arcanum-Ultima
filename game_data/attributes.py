@@ -1,4 +1,10 @@
 ATTRIBUTES = [
+    "charisma",
+    "constitution",
+    "dexterity",
+    "intelligence",
+    "luck",
     "might",
-    "cha"
+    "perception",
+    "willpower"
 ]

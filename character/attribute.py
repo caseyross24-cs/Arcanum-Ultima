@@ -17,9 +17,6 @@ class Attribute:
         else:
             raise ValueError(f"Attribute '{attribute_name}' does not exist.")
 
-    def modifier(self, attribute):
-        return attribute - 5
-
     def modify_attribute_manual(self, attribute_name, points):
         if points > 0 and points > self.attribute_points:
             print(f"Not enough attribute points. You have {self.attribute_points} points remaining.")

@@ -1,6 +1,7 @@
 import tkinter as tk
 from character import Character
 from game_data.backgrounds import BACKGROUNDS
+from game_data.races import RACES
 
 class CharacterEditor:
     def __init__(self, parent, character, refresh):
@@ -16,23 +17,50 @@ class CharacterEditor:
         self.character_name_entry.grid(row=0, column=1, padx=5, pady=5)
         self.character_name_entry.bind("<Return>", self.set_name)
 
+        # Create UI elements for race selection
+        self.race_button = tk.Button(
+            parent,
+            text="Choose Race",
+            command=self.toggle_races
+        )
+        self.race_button.grid(row=1, column=0, columnspan=2, pady=5)
+
+        self.race_frame = tk.Frame(parent)
+        self.race_frame.grid(row=2, column=0, columnspan=2, pady=5)
+
+        for i, name in enumerate(RACES.keys()):
+            button = tk.Button(
+                self.race_frame,
+                text=name,
+                width=15,
+                command=lambda n=name: self.change_race(n)
+            )
+
+            button.grid(
+                row=i // 6,
+                column=i % 6,
+                padx=5,
+                pady=5
+            )
+            self.race_frame.grid_remove()
+
         # Create UI elements for background selection
         self.background_button = tk.Button(
             parent,
             text="Choose Background",
             command=self.toggle_backgrounds
         )
-        self.background_button.grid(row=1, column=0, columnspan=2, pady=5)
+        self.background_button.grid(row=3, column=0, columnspan=2, pady=5)
 
         self.background_frame = tk.Frame(parent)
-        self.background_frame.grid(row=2, column=0, columnspan=2, pady=10)
+        self.background_frame.grid(row=4, column=0, columnspan=2, pady=10)
     
         for i, name in enumerate(BACKGROUNDS.keys()):
             button = tk.Button(
                 self.background_frame,
                 text=name,
                 width=15,
-                command=lambda n=name: self.add_background(n)
+                command=lambda n=name: self.change_background(n)
             )
     
             button.grid(
@@ -49,12 +77,22 @@ class CharacterEditor:
         self.character.set_name(name)
         self.refresh()
 
+    def toggle_races(self):
+        if self.race_frame.winfo_ismapped():
+            self.race_frame.grid_remove()
+        else:
+            self.race_frame.grid(row=2, column=0, columnspan=2, pady=5)
+
+    def change_race(self, race):
+        self.character.set_race(race)
+        self.refresh()
+
     def toggle_backgrounds(self):
         if self.background_frame.winfo_ismapped():
             self.background_frame.grid_remove()
         else:
-            self.background_frame.grid(row=2, column=0, columnspan=2, pady=10)
+            self.background_frame.grid(row=4, column=0, columnspan=2, pady=10)
 
-    def add_background(self, background_name):
+    def change_background(self, background_name):
         self.character.set_background(background_name)
         self.refresh()

@@ -46,9 +46,7 @@ class CharacterSheet:
 
     def refresh(self):
         self.name_label.config(text=f"Name: {self.character.name}")
-        self.race_label.config(text=f"Race: {self.character.race}")
-        self.background_label.config(
-            text=f"Background: {self.character.background_name}"
-        )
+        self.race_label.config(text=f"Race: {self.character.race_name}")
+        self.background_label.config(text=f"Background: {self.character.background_name}")
 
         self.refresh_attributes()
