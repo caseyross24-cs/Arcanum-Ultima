@@ -34,15 +34,15 @@ BACKGROUNDS = {
 
     "diplomat": {
         "skill": {
-            "great_weapons": -1,
-            "medium_weapons": -1,
-            "finesse_weapons": -1,
-            "reach_weapons": -1,
-            "unarmed": -1,
-            "archery": -1,
-            "throwing_weapons": -1,
-            "explosives": -1,
-            "firearms": -1,
+            "great_weapons": -5,
+            "medium_weapons": -5,
+            "finesse_weapons": -5,
+            "reach_weapons": -5,
+            "unarmed": -5,
+            "archery": -5,
+            "throwing_weapons": -5,
+            "explosives": -5,
+            "firearms": -5,
         }
     },
 

@@ -10,11 +10,26 @@ class CharacterCreator:
 
         self.character = Character("Tic", "Goblin")
 
-        self.left_frame = tk.Frame(parent) #left frame for character creation inputs
-        self.left_frame.pack(side="left", fill="both", expand=True)
+        # Configure main layout
+        parent.grid_columnconfigure(0, weight=1, uniform="panel")
+        parent.grid_columnconfigure(1, weight=1, uniform="panel")
+        parent.grid_rowconfigure(0, weight=1)
 
-        self.right_frame = tk.Frame(parent) #right frame for character sheet display
-        self.right_frame.pack(side="right", fill="both", expand=True)
+        # Character editor
+        self.left_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
+        self.left_frame.grid(row=0, column=0, sticky="nsew")
 
-        self.character_sheet = CharacterSheet(self.right_frame, self.character)
-        self.character_editor = CharacterEditor(self.left_frame, self.character, self.character_sheet.refresh)
+        # Character sheet
+        self.right_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
+        self.right_frame.grid(row=0, column=1, sticky="nsew")
+
+        self.character_sheet = CharacterSheet(
+            self.right_frame,
+            self.character
+        )
+
+        self.character_editor = CharacterEditor(
+            self.left_frame,
+            self.character,
+            self.character_sheet.refresh
+        )

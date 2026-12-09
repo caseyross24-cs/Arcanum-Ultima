@@ -9,13 +9,25 @@ class CharacterEditor:
         self.character = character
         self.refresh = refresh
 
-        # Create UI elements for character name
-        self.character_name_label = tk.Label(parent, text="Character Name:")
-        self.character_name_label.grid(row=0, column=0, sticky="w")
+        parent.grid_columnconfigure(0, weight=1)
 
-        self.character_name_entry = tk.Entry(parent)
+        # Create UI elements for character name
+        self.name_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
+        self.name_frame.grid(row=0, column=0, sticky="n")
+        self.character_name_label = tk.Label(self.name_frame, text="Character Name:")
+        self.character_name_label.grid(row=0, column=0, sticky="n")
+
+        self.character_name_entry = tk.Entry(self.name_frame)
         self.character_name_entry.grid(row=0, column=1, padx=5, pady=5)
         self.character_name_entry.bind("<Return>", self.set_name)
+
+        #creat UI elements to edit attributes
+        self.attribute_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
+        self.attribute_frame.grid(row=1, column=0, sticky="n")
+        self.attributes_label = tk.Label(self.attribute_frame, text="Attributes")
+        self.attributes_label.grid(row=0,column=0, sticky="n")
+        self.attribute_points_label = tk.Label(self.attribute_frame, text=f"Attribute Points: {self.character.attribute.get_attribute_points()}")
+        self.attribute_points_label.grid(row=1, column=0, sticky="n")
 
         # Create UI elements for race selection
         self.race_button = tk.Button(
@@ -23,10 +35,10 @@ class CharacterEditor:
             text="Choose Race",
             command=self.toggle_races
         )
-        self.race_button.grid(row=1, column=0, columnspan=2, pady=5)
+        self.race_button.grid(row=3, column=0, columnspan=2, pady=5)
 
         self.race_frame = tk.Frame(parent)
-        self.race_frame.grid(row=2, column=0, columnspan=2, pady=5)
+        self.race_frame.grid(row=4, column=0, columnspan=2, pady=5)
 
         for i, name in enumerate(RACES.keys()):
             button = tk.Button(
@@ -50,10 +62,10 @@ class CharacterEditor:
             text="Choose Background",
             command=self.toggle_backgrounds
         )
-        self.background_button.grid(row=3, column=0, columnspan=2, pady=5)
+        self.background_button.grid(row=5, column=0, columnspan=2, pady=5)
 
         self.background_frame = tk.Frame(parent)
-        self.background_frame.grid(row=4, column=0, columnspan=2, pady=10)
+        self.background_frame.grid(row=6, column=0, columnspan=2, pady=10)
     
         for i, name in enumerate(BACKGROUNDS.keys()):
             button = tk.Button(
@@ -77,6 +89,8 @@ class CharacterEditor:
         self.character.set_name(name)
         self.refresh()
 
+
+
     def toggle_races(self):
         if self.race_frame.winfo_ismapped():
             self.race_frame.grid_remove()
@@ -86,6 +100,9 @@ class CharacterEditor:
     def change_race(self, race):
         self.character.set_race(race)
         self.refresh()
+
+
+
 
     def toggle_backgrounds(self):
         if self.background_frame.winfo_ismapped():

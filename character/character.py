@@ -5,6 +5,7 @@ from game_data.skills import COMBAT_SKILLS
 from game_data.skills import NON_COMBAT_SKILLS
 from game_data.backgrounds import BACKGROUNDS
 from game_data.races import RACES
+from game_data.attributes import ATTRIBUTES
 
 class Character:
     def __init__(self, name, race):
@@ -14,13 +15,20 @@ class Character:
         self.attribute = Attribute()
         self.background = None
         self.background_name = None
+        self.skills = Skills()
 
         self.modifiers = []
 
+
+
+    #name
     def set_name(self, name):
         self.name = name
         print(f"Character name set to: {self.name}")
 
+
+
+    #modifiers
     def add_modifier(self, modifier): #takes a modifier object and adds it to the character's list of modifiers
         self.modifiers.append(modifier)
 
@@ -35,6 +43,9 @@ class Character:
             and modifier.target == target
         ]
 
+
+
+    #race
     def set_race(self, race):
         for modifier in self.modifiers[:]:
             if modifier.source == "race":
@@ -47,16 +58,27 @@ class Character:
             for target, value in targets.items():
                 self.add_modifier(Modifier(race, "race", target_type, target, value))
 
-    def get_attribute_total(self, attribute): #returns total value of the attribute, including any modifiers that apply to it
-        total = self.attribute.get_attribute(attribute) 
 
-        for modifier in self.get_modifiers("attribute", attribute):
-            total += modifier.value
 
-        print(f"Total {attribute} for {self.name}: {total}")
+    #attributes
+    def get_attribute_score(self, attribute_name): #returns total value of the attribute, including any modifiers that apply to it
+        return self.attribute.calculate_score(attribute_name, self.modifiers)
 
-        return total
+    def get_all_attribute_scores(self):
+        return {
+            name: self.get_attribute_score(name)
+            for name in ATTRIBUTES
+        }
 
+
+
+    #skills
+    def get_skill_level(self, skill_name):
+        return self.skills.calculate_skill_level(skill_name, self.modifiers, self.get_all_attribute_scores())
+
+
+
+    #background
     def set_background(self, background_name):
         for modifier in self.modifiers[:]:
             if modifier.source == "background":
@@ -70,6 +92,9 @@ class Character:
                 self.add_modifier(Modifier(background_name, "background", target_type, target, value))
         
         print(f"{self.name} has chosen the background: {background_name}")
+
+
+
 
     def display_character_info(self):
         print(f"Character Name: {self.name}")

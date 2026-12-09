@@ -1,5 +1,7 @@
 import tkinter as tk
 from game_data.attributes import ATTRIBUTES
+from game_data.skills import COMBAT_SKILLS
+from game_data.skills import NON_COMBAT_SKILLS
 
 
 class CharacterSheet:
@@ -17,36 +19,92 @@ class CharacterSheet:
         self.background_label.grid(row=2, column=0, sticky="w")
 
         self.attribute_frame = tk.Frame(parent)
-        self.attribute_frame.grid(
-            row=3, column=0, columnspan=2, pady=10
-        )
+        self.attribute_frame.grid(row=3, column=0, columnspan=2, pady=10)
 
         self.attribute_labels = {}
-
         self.create_attribute_labels()
+
+        self.skills_frame = tk.Frame(parent)
+        self.skills_frame.grid(row=4, column=0, columnspan=2, pady=10)
+
+        self.combat_skills_frame = tk.Frame(self.skills_frame)
+        self.combat_skills_frame.grid(row=0, column=0, sticky="nw", padx=10)
+
+        self.combat_skill_labels = {}
+        self.create_combat_skill_labels()
+
+        self.non_combat_skills_frame = tk.Frame(self.skills_frame)
+        self.non_combat_skills_frame.grid(row=0, column=1, sticky="nw", padx=10)
+
+        self.non_combat_skill_labels = {}
+        self.create_non_combat_skill_labels()
+        
         self.refresh()
 
+
+    #attributes
     def create_attribute_labels(self):
         for i, attribute in enumerate(ATTRIBUTES):
+            row = i // 4
+            column = (i % 4) * 2
+
             tk.Label(
                 self.attribute_frame,
                 text=f"{attribute.capitalize()}:"
-            ).grid(row=i, column=0, sticky="w")
+            ).grid(row=row, column=column, sticky="w", padx=(10, 2))
 
             value_label = tk.Label(self.attribute_frame)
-            value_label.grid(row=i, column=1, sticky="w")
+            value_label.grid(row=row, column=column + 1, sticky="w")
 
             self.attribute_labels[attribute] = value_label
 
     def refresh_attributes(self):
         for attribute, label in self.attribute_labels.items():
-            label.config(
-                text=str(self.character.get_attribute_total(attribute))
-            )
+            label.config(text=str(self.character.get_attribute_score(attribute)))
 
+
+    #Skills
+    def create_combat_skill_labels(self):
+        for i, combat_skill in enumerate(COMBAT_SKILLS):
+            tk.Label(
+                self.combat_skills_frame,
+                text=f"{combat_skill.capitalize()}"
+            ).grid(row=i, column=0, sticky="w")
+
+            value_label = tk.Label(self.combat_skills_frame)
+            value_label.grid(row=i, column=1, sticky="w")
+
+            self.combat_skill_labels[combat_skill] = value_label
+
+    def refresh_combat_skills(self):
+        for combat_skill, label in self.combat_skill_labels.items():
+            label.config(text=str(self.character.get_skill_level(combat_skill)))
+
+    def create_non_combat_skill_labels(self):
+        for i, non_combat_skill in enumerate(NON_COMBAT_SKILLS):
+            row = i % 11
+            column = (i // 11) * 2
+
+            tk.Label(
+                self.non_combat_skills_frame,
+                text=non_combat_skill.replace("_", " ").title()
+            ).grid(row=row, column=column, sticky="w", padx=(10, 5))
+
+            value_label = tk.Label(self.non_combat_skills_frame)
+            value_label.grid(row=row, column=column + 1, sticky="w")
+
+            self.non_combat_skill_labels[non_combat_skill] = value_label
+
+    def refresh_non_combat_skills(self):
+        for non_combat_skill, label in self.non_combat_skill_labels.items():
+            label.config(text=str(self.character.get_skill_level(non_combat_skill)))
+
+    #Rrefresh
     def refresh(self):
         self.name_label.config(text=f"Name: {self.character.name}")
         self.race_label.config(text=f"Race: {self.character.race_name}")
         self.background_label.config(text=f"Background: {self.character.background_name}")
 
         self.refresh_attributes()
+        self.refresh_combat_skills()
+        self.refresh_non_combat_skills()
