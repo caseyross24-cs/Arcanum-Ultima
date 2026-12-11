@@ -7,6 +7,7 @@ class Skills:
     def __init__(self):
         self.base_level = 0
 
+
     def calculate_skill_level(self, skill_name, modifiers, attribute_scores):
         level = self.base_level
 
@@ -16,8 +17,8 @@ class Skills:
             associated_attributes = NON_COMBAT_SKILLS[skill_name]
         else:
             raise ValueError(f"Invalid skill: {skill_name}")
+        
         level = self.base_level
-
 
         level += max(attribute_scores[attribute_name] - 5 for attribute_name in associated_attributes) * 5
 

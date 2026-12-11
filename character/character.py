@@ -1,6 +1,7 @@
 from .attribute import Attribute
 from .skills import Skills
 from .modifier import Modifier
+from .stats import Stats
 from game_data.skills import COMBAT_SKILLS
 from game_data.skills import NON_COMBAT_SKILLS
 from game_data.backgrounds import BACKGROUNDS
@@ -10,6 +11,8 @@ from game_data.attributes import ATTRIBUTES
 class Character:
     def __init__(self, name, race = None, background = None, skill_tags = 3):
         self.name = name
+
+        self.stats = Stats()
 
         self.race = race
         self.race_name = None
@@ -83,6 +86,30 @@ class Character:
     #skills
     def get_skill_level(self, skill_name):
         return self.skills.calculate_skill_level(skill_name, self.modifiers, self.get_all_attribute_scores())
+
+    def toggle_tag_skill(self, skill_name):
+        if self.is_skill_tagged(skill_name):
+            self.modifiers = [
+                modifier for modifier in self.modifiers
+                if not (
+                    modifier.source == "tag"
+                    and modifier.target_type == "skill"
+                    and modifier.target == skill_name
+                )
+            ]
+            self.skill_tags += 1
+        else:
+            if self.skill_tags > 0:
+                self.add_modifier(Modifier(skill_name+" Tag", "tag", "skill", skill_name, 10))
+                self.skill_tags -= 1
+
+    def is_skill_tagged(self, skill_name):
+        return any(
+            modifier.source == "tag"
+            and modifier.target_type == "skill"
+            and modifier.target == skill_name
+            for modifier in self.modifiers
+        )
 
 
 
