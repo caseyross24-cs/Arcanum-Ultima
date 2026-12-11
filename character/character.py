@@ -8,14 +8,19 @@ from game_data.races import RACES
 from game_data.attributes import ATTRIBUTES
 
 class Character:
-    def __init__(self, name, race):
+    def __init__(self, name, race = None, background = None, skill_tags = 3):
         self.name = name
+
         self.race = race
         self.race_name = None
+
         self.attribute = Attribute()
-        self.background = None
+
+        self.background = background
         self.background_name = None
+
         self.skills = Skills()
+        self.skill_tags = skill_tags
 
         self.modifiers = []
 
@@ -69,6 +74,9 @@ class Character:
             name: self.get_attribute_score(name)
             for name in ATTRIBUTES
         }
+
+    def modify_attribute(self, attribute_name, points):
+        self.attribute.modify_attribute(attribute_name, points)
 
 
 

@@ -8,7 +8,7 @@ from ui.character_sheet import CharacterSheet
 class CharacterCreator:
     def __init__(self, parent):
 
-        self.character = Character("Tic", "Goblin")
+        self.character = Character("Tic")
 
         # Configure main layout
         parent.grid_columnconfigure(0, weight=1, uniform="panel")

@@ -1,5 +1,5 @@
 import tkinter as tk
-from character import Character
+from game_data.attributes import ATTRIBUTES
 from game_data.backgrounds import BACKGROUNDS
 from game_data.races import RACES
 
@@ -28,6 +28,24 @@ class CharacterEditor:
         self.attributes_label.grid(row=0,column=0, sticky="n")
         self.attribute_points_label = tk.Label(self.attribute_frame, text=f"Attribute Points: {self.character.attribute.get_attribute_points()}")
         self.attribute_points_label.grid(row=1, column=0, sticky="n")
+        for i, attribute in enumerate(ATTRIBUTES):
+            row = i // 4
+            column = (i % 4) * 4
+            tk.Label(
+                self.attribute_frame,
+                text=f"{attribute.capitalize()}:"
+            ).grid(row=row+2, column=column, sticky="w", padx=(10, 2))
+            tk.Button(
+                self.attribute_frame,
+                text="-",
+                command=lambda n=attribute: self.modify_attribute(n, -1)
+            ).grid(row=row+2, column=column+1, sticky="w", padx=(10, 2))
+            tk.Button(
+                self.attribute_frame,
+                text="+",
+                command=lambda n=attribute: self.modify_attribute(n, 1)
+            ).grid(row=row+2, column=column+3, sticky="w", padx=(10, 2))
+
 
         # Create UI elements for race selection
         self.race_button = tk.Button(
@@ -83,14 +101,21 @@ class CharacterEditor:
             )
         self.background_frame.grid_remove()
         
-
+    # name stuff
     def set_name(self, event):
         name = self.character_name_entry.get()
         self.character.set_name(name)
         self.refresh()
 
 
+    # attribute stuff
+    def modify_attribute(self, attribute, amount):
+        self.character.modify_attribute(attribute, amount)
+        self.attribute_points_label.config(text=f"Attribute Points: {self.character.attribute.get_attribute_points()}")
+        self.refresh()
 
+
+    # race stuff
     def toggle_races(self):
         if self.race_frame.winfo_ismapped():
             self.race_frame.grid_remove()
@@ -103,7 +128,7 @@ class CharacterEditor:
 
 
 
-
+    # background stuff
     def toggle_backgrounds(self):
         if self.background_frame.winfo_ismapped():
             self.background_frame.grid_remove()

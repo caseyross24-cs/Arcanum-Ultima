@@ -61,7 +61,7 @@ class CharacterSheet:
     def refresh_attributes(self):
         for attribute, label in self.attribute_labels.items():
             label.config(text=str(self.character.get_attribute_score(attribute)))
-
+        
 
     #Skills
     def create_combat_skill_labels(self):

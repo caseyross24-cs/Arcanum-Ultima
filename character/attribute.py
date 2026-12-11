@@ -2,7 +2,7 @@ from game_data.attributes import ATTRIBUTES
 
 class Attribute:
 
-    def __init__(self, charisma = 5, constitution = 5, dexterity = 5, intelligence = 5, luck = 5, might = 5, perception = 5, willpower = 5, attribute_points = 2):
+    def __init__(self, charisma = 5, constitution = 5, dexterity = 5, intelligence = 5, luck = 5, might = 5, perception = 5, willpower = 5, attribute_points = 1):
         self.charisma = charisma
         self.constitution = constitution
         self.dexterity = dexterity
