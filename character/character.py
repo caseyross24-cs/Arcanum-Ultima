@@ -26,13 +26,43 @@ class Character:
         self.skill_tags = skill_tags
 
         self.modifiers = []
-
+        self.get_attribute_score
 
 
     #name
     def set_name(self, name):
         self.name = name
         print(f"Character name set to: {self.name}")
+    
+
+    #stats
+    def get_max_hp(self):
+        might = self.get_attribute_score("might")
+        willpower = self.get_attribute_score("willpower")
+        return self.stats.calculate_max_hp(might, willpower, self.modifiers)
+
+    def get_ap(self):
+        dexterity = self.get_attribute_score("dexterity")
+        return self.stats.calculate_ap(dexterity, self.modifiers)
+
+    def get_awareness(self):
+        perception = self.get_attribute_score("perception")
+        return self.stats.calculate_awareness(perception, self.modifiers)
+
+    def get_dodge(self):
+        dexterity = self.get_attribute_score("dexterity")
+        return self.stats.calculate_dodge(dexterity, self.modifiers)
+
+    def get_movement(self):
+        return self.stats.calculate_movement(self.modifiers)
+
+    def get_initiative(self):
+        perception = self.get_attribute_score("perception")
+        return self.stats.calculate_initiative(perception, self.modifiers)
+
+    def get_mana(self):
+        willpower = self.get_attribute_score("willpower")
+        return self.stats.calculate_mana(willpower, self.modifiers)
 
 
 
