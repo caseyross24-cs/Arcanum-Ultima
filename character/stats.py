@@ -1,8 +1,10 @@
 class Stats:
-    def __init__(self, max_hp=0, ap=7, awareness=10, dodge=0, movement=15, initiative=0, mana=0):
+    def __init__(self, max_hp=0, ap=7, ac = 0, ward = 0, awareness=10, dodge=0, movement=15, initiative=0, mana=0):
         self.max_hp = max_hp
         self.current_hp = self.max_hp
         self.ap = ap
+        self.ac = ac
+        self.ward = ward
         self.awareness = awareness
         self.dodge = dodge
         self.movement = movement
@@ -31,6 +33,26 @@ class Stats:
                     self.ap += modifier.value
             
         return self.ap
+
+    def calculate_ac(self, modifiers):
+        self.ac = 0
+
+        for modifier in modifiers:
+            if modifier.target_type == "stat":
+                if modifier.target == "ac":
+                    self.ac += modifier.value
+
+        return self.ac
+
+    def calculate_ward(self, modifiers):
+        self.ward = 0
+
+        for modifier in modifiers:
+            if modifier.target_type == "stat":
+                if modifier.target == "ward":
+                    self.ward += modifier.value
+
+        return self.ward
 
     def calculate_awareness(self, perception, modifiers):
         self.awareness = 10 + (perception - 5) * 3

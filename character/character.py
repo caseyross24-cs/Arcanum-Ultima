@@ -145,23 +145,56 @@ class Character:
 
     #background
     def set_background(self, background_name):
+        if background_name not in BACKGROUNDS:
+            return
         for modifier in self.modifiers[:]:
             if modifier.source == "background":
                 self.remove_modifier(modifier)
-        
+
         self.background_name = background_name
         self.background = BACKGROUNDS[background_name]
 
         for target_type, targets in self.background.items():
-            for target, value in targets.items():
-                self.add_modifier(Modifier(background_name, "background", target_type, target, value))
+            if target_type not in ("feature", "description"):
+                for target, value in targets.items():
+                    self.add_modifier(Modifier(background_name, "background", target_type, target, value))
         
         print(f"{self.name} has chosen the background: {background_name}")
 
 
 
+    #saving character
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "race": self.race_name,
+            "background": self.background_name,
+            "attributes": self.get_all_attribute_scores(),
+            "attribute_points": getattr(self.attribute, "attribute_points"),
+            "modifiers": [
+                modifier.to_dict()
+                for modifier in self.modifiers
+                if modifier.source not in ("race", "background")
+            ]
+        }
 
-    def display_character_info(self):
-        print(f"Character Name: {self.name}")
-        print(f"Race: {self.race}")
-        print(f"Background: {self.background_name}")
+    @classmethod
+    def from_dict(cls, data):
+        character = cls(data["name"])
+
+        if data.get("background") is not None:
+            character.set_background(data["background"])
+        if data.get("race") is not None:
+            character.set_race(data["race"])
+
+        for name, value in data["attributes"].items():
+            if name in ATTRIBUTES:
+                setattr(character.attribute, name, value)
+        character.attribute.attribute_points = data["attribute_points"]
+
+        for modifier_data in data["modifiers"]:
+            character.add_modifier(
+                Modifier(**modifier_data)
+            )
+
+        return character

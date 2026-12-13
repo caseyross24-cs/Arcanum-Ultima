@@ -1,4 +1,5 @@
 import tkinter as tk
+
 from game_data.attributes import ATTRIBUTES
 from game_data.backgrounds import BACKGROUNDS
 from game_data.races import RACES
@@ -14,7 +15,7 @@ class CharacterEditor:
 
         # Create UI elements for character name
         self.name_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
-        self.name_frame.grid(row=0, column=0, sticky="n")
+        self.name_frame.grid(row=1, column=0, sticky="n")
         self.character_name_label = tk.Label(self.name_frame, text="Character Name:")
         self.character_name_label.grid(row=0, column=0, sticky="n")
 
@@ -24,7 +25,7 @@ class CharacterEditor:
 
         #creat UI elements to edit attributes
         self.attribute_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
-        self.attribute_frame.grid(row=1, column=0, sticky="n")
+        self.attribute_frame.grid(row=2, column=0, sticky="n")
         self.attributes_label = tk.Label(self.attribute_frame, text="Attributes")
         self.attributes_label.grid(row=0,column=0, sticky="n")
         self.attribute_points_label = tk.Label(self.attribute_frame, text=f"Attribute Points: {self.character.attribute.get_attribute_points()}")
@@ -50,7 +51,7 @@ class CharacterEditor:
 
         # Create UI elements for race selection
         self.race_frame = tk.Frame(parent, highlightbackground="black", highlightthickness=2)
-        self.race_frame.grid(row=2, column=0, columnspan=2, pady=5)
+        self.race_frame.grid(row=3, column=0, columnspan=2, pady=5)
 
         self.race_button = tk.Button(
             self.race_frame,
@@ -145,7 +146,9 @@ class CharacterEditor:
 
             self.skill_buttons[skill_name] = button
         self.tag_skills_frame.grid_remove()
-        
+
+
+
     # name stuff
     def set_name(self, event):
         name = self.character_name_entry.get()

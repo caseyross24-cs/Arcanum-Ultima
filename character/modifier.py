@@ -5,3 +5,12 @@ class Modifier:
         self.target_type = target_type
         self.target = target
         self.value = value
+
+    def to_dict(self):
+        return {
+            "name": self.source,
+            "source": self.source,
+            "target_type": self.target_type,
+            "target": self.target,
+            "value": self.value
+        }
