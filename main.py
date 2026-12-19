@@ -1,23 +1,21 @@
+#"C:\Users\casey\OneDrive\Desktop\Arcanum"
 #git add .
 #git commit -m "Add character backgrounds"
 #git push
 #python -m PyInstaller --onefile --windowed --name "Arcanum Ultima" --noconfirm main.py
 
-from ui.main_window import start_window
-from character.character import Character
-from persistence.character_storage import (
-    save_character,
-    load_character
-)
+import sys
+from PyQt6.QtWidgets import QApplication
+from ui.main_window import MainWindow
+from ui.theme_manager import apply_theme
 
-character = Character("Tic")
-#character.set_race("goblin")
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
 
-save_character(character, "tic.json")
+    apply_theme(app, "dark")
 
-loaded_character = load_character("tic.json")
+    window = MainWindow()
+    window.showMaximized()
 
-print(loaded_character.name)
-print(loaded_character.race_name)
-print(loaded_character.attribute.attribute_points)
-start_window()
+    sys.exit(app.exec())

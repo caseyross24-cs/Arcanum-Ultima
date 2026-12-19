@@ -1,0 +1,109 @@
+QWidget {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #333333;
+    border: 1px solid #454545;
+    border-radius: 4px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover {
+    background-color: #454545;
+}
+
+QPushButton:pressed {
+    background-color: #555555;
+}
+
+QLineEdit, QComboBox {
+    background-color: #292929;
+    border: 1px solid #454545;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+QGroupBox {
+    border: 1px solid #454545;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+}
+
+
+
+QWidget#sidebar {
+    background-color: #252525;
+    border-right: 1px solid #454545;
+}
+
+QWidget#sidebar QPushButton {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+QWidget#sidebar QPushButton:hover {
+    background-color: #353535;
+}
+
+QWidget#sidebar QPushButton:checked {
+    background-color: #454545;
+    border-left: 3px solid #d4af37;
+}
+
+
+
+QFrame#separator {
+    background-color: #606060;
+    border: none;
+    min-height: 1px;
+    max-height: 1px;
+}
+
+QLabel#raceName {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QFrame#subraceCard {
+    background-color: #333333;
+    border: 1px solid #505050;
+    border-radius: 5px;
+}
+
+QFrame#subraceCard:hover {
+    border: 1px solid #c9a84c;
+}
+
+QLabel#subraceName {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QFrame#backgroundCard:hover {
+    border: 1px solid #c9a84c;
+}
+
+QLabel#raceDescription {
+    font-style: italic;
+    font-size: 14px;
+}
+
+QLabel#attributeTitle {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLabel#attributeDescription {
+    font-size: 14px;
+}

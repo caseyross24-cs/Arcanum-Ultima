@@ -9,13 +9,16 @@ from game_data.races import RACES
 from game_data.attributes import ATTRIBUTES
 
 class Character:
-    def __init__(self, name, race = None, background = None, skill_tags = 3):
+    def __init__(self, name = None, size = "medium", subrace = None, race = None, background = None, skill_tags = 3):
         self.name = name
+        self.size = size
 
         self.stats = Stats()
 
         self.race = race
+        self.subrace = subrace
         self.race_name = None
+        self.subrace_name = None
 
         self.attribute = Attribute()
 
@@ -70,32 +73,78 @@ class Character:
     def add_modifier(self, modifier): #takes a modifier object and adds it to the character's list of modifiers
         self.modifiers.append(modifier)
 
-    def remove_modifier(self, modifier): #takes a modifier object and removes it from the character's list of modifiers
-        if modifier in self.modifiers:
-            self.modifiers.remove(modifier)
+    def remove_modifier(self,modifier):
+        self.modifiers.remove(modifier)
 
-    def get_modifiers(self, target_type, target):  #returns list of modifier objects that match the target type and target ("skill", "physicality")
+    def remove_modifiers(self, source): #takes a modifier object and removes it from the character's list of modifiers
+        for modifier in self.modifiers[:]:
+            if modifier.source == source:
+                self.remove_modifier(modifier)
+
+    def get_modifiers(self, source):  #returns list of modifier objects that match the target type and target ("skill", "physicality")
         return [
             modifier for modifier in self.modifiers
-            if modifier.target_type == target_type
-            and modifier.target == target
+            if modifier.source == source
         ]
 
+    def get_target_modifiers(self, target_type, target):
+        return [
+            modifier for modifier in self.modifiers
+            if modifier.target_type == target_type and modifier.target == target
+        ]
+
+    def create_modifiers(self, name, source, data):
+
+        modifier_types = (
+            "attribute",
+            "skill",
+            "tag",
+            "other"
+        )
+
+        for target_type in modifier_types:
+            for target, value in data.get(target_type, {}).items():
+                self.add_modifier(
+                    Modifier(name, source, target_type, target, value)
+                )
 
 
     #race
-    def set_race(self, race):
-        for modifier in self.modifiers[:]:
-            if modifier.source == "race":
-                self.remove_modifier(modifier)
+    def set_race(self, race, subrace = None):
+        race_data = RACES[race]
+        subrace_data = (race_data["subraces"][subrace] if subrace else {})
+
+        self.remove_modifiers("race")
+        self.remove_modifiers("subrace")
         
-        self.race = RACES[race]
         self.race_name = race
+        self.race = race_data
 
-        for target_type, targets in self.race.items():
-            for target, value in targets.items():
-                self.add_modifier(Modifier(race, "race", target_type, target, value))
+        self.subrace_name = subrace
+        self.subrace = subrace_data
 
+        self.create_modifiers(race, "race", self.race)
+
+        if subrace:
+            self.create_modifiers(subrace, "subrace", self.subrace)
+            for modifier in self.modifiers:
+                if modifier.target_type == "other" and modifier.target == "size":
+                    self.size = modifier.value
+                    
+    def get_size(self):
+        return self.size
+
+    def set_subrace_choice(self, category, choice):
+        if category == "size":
+            self.size = choice
+        else:
+            self.size = "medium"
+        if category == "tag":
+            if not self.is_skill_tagged(choice):
+                self.add_modifier(Modifier("human_tag", "tag", "skill", choice, 10))
+        else:
+            if "human_tag" in self.get_modifiers("human_tag"):
+                self.remove_modifiers("human_tag")
 
 
     #attributes
@@ -147,9 +196,7 @@ class Character:
     def set_background(self, background_name):
         if background_name not in BACKGROUNDS:
             return
-        for modifier in self.modifiers[:]:
-            if modifier.source == "background":
-                self.remove_modifier(modifier)
+        self.remove_modifiers("background")
 
         self.background_name = background_name
         self.background = BACKGROUNDS[background_name]
